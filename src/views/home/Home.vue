@@ -1,6 +1,5 @@
 <template>
   <div class="home-container">
-    <!-- 顶部导航栏 -->
     <el-header class="header">
       <div class="logo">
         <i class="el-icon-s-platform" />
@@ -20,9 +19,7 @@
       </div>
     </el-header>
 
-    <!-- 主体内容区 -->
     <el-container class="main-container">
-      <!-- 侧边菜单 -->
       <el-aside width="200px" class="aside">
         <el-menu
           default-active="1"
@@ -31,13 +28,13 @@
           text-color="#bfcbd9"
           active-text-color="#409EFF"
         >
-          <el-menu-item index="1" @click="navigateTo('/dashboard')">
+          <el-menu-item index="1" @click="navigateTo('/home')">
             <i class="el-icon-s-home" />
             <span slot="title">首页</span>
           </el-menu-item>
           <el-menu-item index="2" @click="navigateTo('/virtual-list')">
             <i class="el-icon-s-data" />
-            <span slot="title">虚拟列表</span>
+            <span slot="title">虚拟滚动</span>
           </el-menu-item>
           <el-menu-item index="3" @click="navigateTo('/image-gallery')">
             <i class="el-icon-picture" />
@@ -46,7 +43,6 @@
         </el-menu>
       </el-aside>
 
-      <!-- 内容区域 -->
       <el-main class="main">
         <router-view/>
       </el-main>

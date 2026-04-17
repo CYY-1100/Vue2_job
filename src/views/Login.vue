@@ -75,7 +75,6 @@ export default {
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true
-          // 模拟登录请求
           setTimeout(() => {
             this.loading = false
             this.$message.success('登录成功！')
@@ -95,13 +94,8 @@ export default {
   width: 100%;
   height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  /* display: flex;
-  justify-content: center;
-  align-items: center; */
-
   display: grid;
   place-items: center;
-
 }
 
 .login-box {
@@ -140,19 +134,4 @@ export default {
   font-size: 16px;
   border-radius: 4px;
 }
-
-/* 输入框样式优化 */
-/* .login-form >>> .el-input__inner {
-  height: 44px;
-  line-height: 44px;
-  padding-left: 30px;
-}
-
-.login-form >>> .el-input__prefix {
-  left: 12px;
-}
-
-.login-form >>> .el-input__icon {
-  line-height: 44px;
-} */
 </style>

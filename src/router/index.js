@@ -1,5 +1,6 @@
 import Vue from "vue";
 import Router from "vue-router";
+import VirtualList from "@/components/VirtualList";
 
 Vue.use(Router);
 
@@ -20,7 +21,7 @@ export default new Router({
       component: () => import("@/views/home/Home.vue"),
       children: [
         {
-          path: "/Dashboard",
+          path: "/",
           name: "Dashboard",
           component: () => import("@/views/dashboard/Dashboard.vue"),
         },
@@ -28,12 +29,11 @@ export default new Router({
           path: "/virtual-list",
           name: "VirtualList",
           component: VirtualList,
-          component: () => import("@/views/lazd/ImageGallery.vue"),
         },
         {
           path: "/image-gallery",
           name: "ImageGallery",
-          component: () => import("@/views/lazd/ImageGallery.vue"),
+          component: () => import("@/views/lazy/ImageGallery.vue"),
         },
       ],
     },
