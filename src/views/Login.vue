@@ -3,7 +3,7 @@
     <div class="login-box">
       <div class="login-header">
         <h2 class="title">欢迎登录</h2>
-        <p class="subtitle">Vue2 Job 管理系统</p>
+        <p class="subtitle">XXX信息管理系统</p>
       </div>
 
       <el-form
@@ -95,13 +95,17 @@ export default {
   width: 100%;
   height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  display: flex;
+  /* display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: center; */
+
+  display: grid;
+  place-items: center;
+
 }
 
 .login-box {
-  width: 400px;
+  width: 320px;
   padding: 40px;
   background: #fff;
   border-radius: 8px;
@@ -138,9 +142,10 @@ export default {
 }
 
 /* 输入框样式优化 */
-.login-form >>> .el-input__inner {
+/* .login-form >>> .el-input__inner {
   height: 44px;
   line-height: 44px;
+  padding-left: 30px;
 }
 
 .login-form >>> .el-input__prefix {
@@ -149,5 +154,5 @@ export default {
 
 .login-form >>> .el-input__icon {
   line-height: 44px;
-}
+} */
 </style>

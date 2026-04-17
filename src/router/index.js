@@ -1,31 +1,41 @@
-import Vue from 'vue'
-import Router from 'vue-router'
-import VirtualList from '@/components/VirtualList'
-import Login from '@/views/Login'
-import Home from '@/views/Home'
+import Vue from "vue";
+import Router from "vue-router";
 
-Vue.use(Router)
+Vue.use(Router);
 
 export default new Router({
   routes: [
     {
-      path: '/',
-      redirect: '/login'
+      path: "/",
+      redirect: "/login",
     },
     {
-      path: '/login',
-      name: 'Login',
-      component: Login
+      path: "/login",
+      name: "Login",
+      component: () => import("@/views/Login.vue"),
     },
     {
-      path: '/home',
-      name: 'Home',
-      component: Home
+      path: "/home",
+      name: "Home",
+      component: () => import("@/views/home/Home.vue"),
+      children: [
+        {
+          path: "/Dashboard",
+          name: "Dashboard",
+          component: () => import("@/views/dashboard/Dashboard.vue"),
+        },
+        {
+          path: "/virtual-list",
+          name: "VirtualList",
+          component: VirtualList,
+          component: () => import("@/views/lazd/ImageGallery.vue"),
+        },
+        {
+          path: "/image-gallery",
+          name: "ImageGallery",
+          component: () => import("@/views/lazd/ImageGallery.vue"),
+        },
+      ],
     },
-    {
-      path: '/virtual-list',
-      name: 'VirtualList',
-      component: VirtualList
-    }
-  ]
-})
+  ],
+});

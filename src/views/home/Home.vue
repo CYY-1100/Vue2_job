@@ -4,7 +4,7 @@
     <el-header class="header">
       <div class="logo">
         <i class="el-icon-s-platform" />
-        <span>Vue2 Job 管理系统</span>
+        <span>信息管理系统</span>
       </div>
       <div class="user-info">
         <el-dropdown @command="handleCommand">
@@ -31,60 +31,24 @@
           text-color="#bfcbd9"
           active-text-color="#409EFF"
         >
-          <el-menu-item index="1" @click="$router.push('/home')">
+          <el-menu-item index="1" @click="navigateTo('/dashboard')">
             <i class="el-icon-s-home" />
             <span slot="title">首页</span>
           </el-menu-item>
-          <el-menu-item index="2" @click="$router.push('/virtual-list')">
+          <el-menu-item index="2" @click="navigateTo('/virtual-list')">
             <i class="el-icon-s-data" />
             <span slot="title">虚拟列表</span>
           </el-menu-item>
-          <el-menu-item index="3">
-            <i class="el-icon-s-order" />
-            <span slot="title">任务管理</span>
-          </el-menu-item>
-          <el-menu-item index="4">
-            <i class="el-icon-s-tools" />
-            <span slot="title">系统设置</span>
+          <el-menu-item index="3" @click="navigateTo('/image-gallery')">
+            <i class="el-icon-picture" />
+            <span slot="title">图片懒加载</span>
           </el-menu-item>
         </el-menu>
       </el-aside>
 
       <!-- 内容区域 -->
       <el-main class="main">
-        <div class="welcome-card">
-          <h1>欢迎使用 Vue2 Job 管理系统</h1>
-          <p>登录成功！这是您的新首页。</p>
-          <div class="stats-row">
-            <el-card class="stat-card" shadow="hover">
-              <div class="stat-icon blue">
-                <i class="el-icon-s-order" />
-              </div>
-              <div class="stat-info">
-                <div class="stat-number">128</div>
-                <div class="stat-label">总任务数</div>
-              </div>
-            </el-card>
-            <el-card class="stat-card" shadow="hover">
-              <div class="stat-icon green">
-                <i class="el-icon-success" />
-              </div>
-              <div class="stat-info">
-                <div class="stat-number">98</div>
-                <div class="stat-label">已完成</div>
-              </div>
-            </el-card>
-            <el-card class="stat-card" shadow="hover">
-              <div class="stat-icon orange">
-                <i class="el-icon-time" />
-              </div>
-              <div class="stat-info">
-                <div class="stat-number">30</div>
-                <div class="stat-label">进行中</div>
-              </div>
-            </el-card>
-          </div>
-        </div>
+        <router-view/>
       </el-main>
     </el-container>
   </div>
@@ -94,6 +58,11 @@
 export default {
   name: 'Home',
   methods: {
+    navigateTo(path) {
+      if (this.$route.path !== path) {
+        this.$router.push(path)
+      }
+    },
     handleCommand(command) {
       switch (command) {
         case 'logout':
@@ -127,7 +96,7 @@ export default {
 
 .header {
   height: 60px;
-  background-color: #fff;
+  background-color: #304156;
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
   display: flex;
   align-items: center;
@@ -140,12 +109,13 @@ export default {
   align-items: center;
   font-size: 20px;
   font-weight: 600;
-  color: #409EFF;
+  color: #fff;
 }
 
 .logo i {
   font-size: 28px;
   margin-right: 10px;
+  color: #409EFF;
 }
 
 .user-info {
@@ -153,7 +123,7 @@ export default {
 }
 
 .user-name {
-  color: #606266;
+  color: #fff;
   font-size: 14px;
 }
 
@@ -174,6 +144,7 @@ export default {
 .main {
   background-color: #f0f2f5;
   padding: 20px;
+  overflow: auto;
 }
 
 .welcome-card {
