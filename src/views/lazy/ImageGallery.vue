@@ -72,6 +72,10 @@ export default {
           rootMargin: '100px',
           threshold: 0.1
         })
+      } else {
+        this.imageList.forEach((item, index) => {
+          this.loadImage(index)
+        })
       }
     },
     loadImage(index) {

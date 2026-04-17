@@ -22,7 +22,7 @@
     <el-container class="main-container">
       <el-aside width="200px" class="aside">
         <el-menu
-          default-active="1"
+          :default-active="activeMenu"
           class="menu"
           background-color="#304156"
           text-color="#bfcbd9"
@@ -32,11 +32,11 @@
             <i class="el-icon-s-home" />
             <span slot="title">首页</span>
           </el-menu-item>
-          <el-menu-item index="2" @click="navigateTo('/virtual-list')">
+          <el-menu-item index="2" @click="navigateTo('/home/virtual-list')">
             <i class="el-icon-s-data" />
             <span slot="title">虚拟滚动</span>
           </el-menu-item>
-          <el-menu-item index="3" @click="navigateTo('/image-gallery')">
+          <el-menu-item index="3" @click="navigateTo('/home/image-gallery')">
             <i class="el-icon-picture" />
             <span slot="title">图片懒加载</span>
           </el-menu-item>
@@ -53,6 +53,15 @@
 <script>
 export default {
   name: 'Home',
+  computed: {
+    activeMenu() {
+      const path = this.$route.path
+      if (path === '/home') return '1'
+      if (path === '/home/virtual-list') return '2'
+      if (path === '/home/image-gallery') return '3'
+      return '1'
+    }
+  },
   methods: {
     navigateTo(path) {
       if (this.$route.path !== path) {
@@ -69,7 +78,7 @@ export default {
           }).then(() => {
             this.$message.success('已退出登录')
             this.$router.push('/login')
-          })
+          }).catch(() => {})
           break
         case 'profile':
           this.$message.info('个人中心功能开发中...')

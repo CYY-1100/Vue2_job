@@ -28,7 +28,9 @@ export default {
       // 偏移量
       offsetY: 0,
       // 起始索引
-      startIndex: 0
+      startIndex: 0,
+      // 缓冲项数量
+      bufferSize: 5
     }
   },
   computed: {
@@ -42,7 +44,9 @@ export default {
     },
     // 可见的数据
     visibleData() {
-      return this.listData.slice(this.startIndex, this.startIndex + this.visibleCount + 1)
+      const start = Math.max(0, this.startIndex - this.bufferSize)
+      const end = Math.min(this.listData.length, this.startIndex + this.visibleCount + 1 + this.bufferSize)
+      return this.listData.slice(start, end)
     }
   },
   created() {
